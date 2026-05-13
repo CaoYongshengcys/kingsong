@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KingSpeak Kids - Fun English Learning</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #1a237e, #4a148c, #880e4f);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.app-container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+header { text-align: center; margin-bottom: 20px; }
+header h1 {
+  font-size: 2.6em;
+  background: linear-gradient(90deg, #ffd54f, #ff6e40);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+}
+header p { color: rgba(255,255,255,0.6); font-size: 1.1em; }
+.panel {
+  background: rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.1);
+  margin-bottom: 18px;
+}
+.section-title {
+  font-size: 1.2em;
+  color: #ffd54f;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.import-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn-import {
+  padding: 12px 24px;
+  border-radius: 20px;
+  border: 2px dashed rgba(255,213,79,0.5);
+  background: rgba(255,213,79,0.08);
+  color: #ffd54f;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-import:hover {
+  background: rgba(255,213,79,0.18);
+  border-color: #ffd54f;
+  transform: translateY(-2px);
+}
+.import-info { color: rgba(255,255,255,0.5); font-size: 0.9em; }
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+@media (max-width: 768px) {
+  .main-layout { grid-template-columns: 1fr; }
+}
+.image-panel {
+  background: rgba(0,0,0,0.15);
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+}
+.image-panel .placeholder {
+  color: rgba(255,255,255,0.3);
+  text-align: center;
+  padding: 40px 20px;
+}
+.image-panel .placeholder .icon { font-size: 3em; margin-bottom: 12px; }
+.image-panel .placeholder .text { font-size: 1em; line-height: 1.6; }
+.image-panel img {
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.image-nav {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.image-nav button {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.4);
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.image-nav button:hover { border-color: #ffd54f; color: #ffd54f; }
+.image-nav .img-counter { color: rgba(255,255,255,0.6); font-size: 0.85em; min-width: 40px; text-align: center; }
+.image-drop-zone {
+  border: 2px dashed rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-bottom: 12px;
+}
+.image-drop-zone:hover, .image-drop-zone.dragover {
+  border-color: #ffd54f;
+  background: rgba(255,213,79,0.06);
+  color: #ffd54f;
+}
+.image-drop-zone .drop-icon { font-size: 2em; margin-bottom: 6px; }
+
+.category-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.cat-tab {
+  padding: 10px 20px;
+  border-radius: 25px;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  color: #ccc;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.cat-tab:hover { border-color: #ffd54f; color: #ffd54f; }
+.cat-tab.active {
+  background: linear-gradient(135deg, #ffd54f, #ff6e40);
+  border-color: transparent;
+  color: #1a1a2e;
+  font-weight: 700;
+}
+.sentence-display {
+  background: rgba(0,0,0,0.25);
+  border-radius: 20px;
+  padding: 32px 24px;
+  margin-bottom: 20px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 2px solid rgba(255,255,255,0.05);
+}
+.sentence-text {
+  font-size: 2em;
+  line-height: 1.8;
+  text-align: center;
+  color: #fff;
+  letter-spacing: 0.03em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.sentence-text .word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 12px;
+  margin: 4px;
+  border-radius: 14px;
+  transition: all 0.25s;
+  cursor: pointer;
+  position: relative;
+  border: 2px solid transparent;
+  user-select: none;
+}
+.sentence-text .word .word-text { font-size: 1em; font-weight: 500; }
+.sentence-text .word .word-icon { font-size: 0.5em; opacity: 0; transition: opacity 0.2s; margin-top: 2px; }
+.sentence-text .word:hover { background: rgba(255,213,79,0.15); border-color: rgba(255,213,79,0.3); transform: scale(1.08); }
+.sentence-text .word:hover .word-icon { opacity: 1; }
+.sentence-text .word:active { transform: scale(0.95); }
+.sentence-text .word.speaking { background: rgba(255,213,79,0.25); border-color: #ffd54f; transform: scale(1.12); }
+.sentence-text .word.correct { color: #69f0ae; background: rgba(105,240,174,0.12); border-color: rgba(105,240,174,0.3); }
+.sentence-text .word.wrong { color: #ff5252; background: rgba(255,82,82,0.12); border-color: rgba(255,82,82,0.3); }
+.sentence-text .word.missed { color: #ffc107; background: rgba(255,193,7,0.1); border-color: rgba(255,193,7,0.2); opacity: 0.65; }
+.sentence-text .word.extra { color: #ff9800; background: rgba(255,152,0,0.1); border-color: rgba(255,152,0,0.2); font-style: italic; }
+.sentence-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 18px; }
+.btn-nav {
+  padding: 12px 22px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: #ddd;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-nav:hover { border-color: #ffd54f; color: #ffd54f; background: rgba(255,213,79,0.08); }
+.btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+.sentence-counter { color: #aaa; font-size: 1em; min-width: 70px; text-align: center; font-weight: 600; }
+.btn-listen {
+  padding: 14px 32px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.15em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #1a1a2e;
+  background: linear-gradient(135deg, #ffd54f, #ffab40);
+  box-shadow: 0 4px 20px rgba(255,213,79,0.3);
+}
+.btn-listen:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 30px rgba(255,213,79,0.4); }
+.btn-listen:active { transform: scale(0.97); }
+.btn-listen:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.practice-row { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+.btn-record {
+  padding: 16px 40px;
+  border-radius: 30px;
+  border: none;
+  font-size: 1.2em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #fff;
+}
+.btn-record.idle { background: linear-gradient(135deg, #e040fb, #7c4dff); box-shadow: 0 4px 20px rgba(224,64,251,0.3); }
+.btn-record.idle:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 30px rgba(224,64,251,0.4); }
+.btn-record.recording { background: linear-gradient(135deg, #ff5252, #d32f2f); animation: recPulse 0.8s infinite; }
+@keyframes recPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,82,82,0.5); }
+  50% { box-shadow: 0 0 0 16px rgba(255,82,82,0); }
+}
+.btn-record:active { transform: scale(0.95); }
+.btn-record:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.recognized-area { background: rgba(0,0,0,0.2); border-radius: 16px; padding: 16px; margin-bottom: 16px; display: none; }
+.recognized-area.visible { display: block; }
+.recognized-label { font-size: 0.9em; color: #aaa; margin-bottom: 6px; }
+.recognized-text { font-size: 1.2em; color: #e0e0e0; line-height: 1.5; }
+.score-display { text-align: center; margin-top: 16px; display: none; }
+.score-display.visible { display: block; animation: scoreIn 0.5s ease; }
+@keyframes scoreIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.score-row { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 12px; }
+.score-stars { font-size: 2.2em; letter-spacing: 4px; }
+.score-pct { font-size: 2.8em; font-weight: 800; }
+.score-pct.excellent { color: #69f0ae; }
+.score-pct.good { color: #4fc3f7; }
+.score-pct.fair { color: #ffc107; }
+.score-pct.poor { color: #ff5252; }
+.score-label { font-size: 1.3em; font-weight: 700; margin-bottom: 8px; }
+.score-label.excellent { color: #69f0ae; }
+.score-label.good { color: #4fc3f7; }
+.score-label.fair { color: #ffc107; }
+.score-label.poor { color: #ff5252; }
+.score-detail { font-size: 1em; color: #aaa; line-height: 1.8; }
+.score-detail span { margin: 0 6px; }
+.correct-text { color: #69f0ae; }
+.wrong-text { color: #ff5252; }
+.missed-text { color: #ffc107; }
+.tip-hint { text-align: center; color: rgba(255,255,255,0.4); font-size: 0.9em; margin-top: 12px; }
+.sentence-list { max-height: 320px; overflow-y: auto; }
+.sentence-item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.05);
+}
+.sentence-item:hover { background: rgba(255,213,79,0.08); border-color: rgba(255,213,79,0.2); }
+.sentence-item.active { background: rgba(255,213,79,0.12); border-color: rgba(255,213,79,0.35); }
+.sentence-item .idx { color: #ffd54f; font-weight: 700; font-size: 0.9em; min-width: 28px; }
+.sentence-item .text { color: #ddd; font-size: 1em; flex: 1; }
+.sentence-item .item-stars { font-size: 1em; min-width: 50px; text-align: right; }
+.custom-input-area { margin-top: 14px; }
+.custom-input-area textarea {
+  width: 100%; height: 70px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.2);
+  color: #eee;
+  padding: 14px;
+  font-size: 1em;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+}
+.custom-input-area textarea:focus { border-color: #ffd54f; }
+.custom-input-area .btn-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+.btn-add {
+  padding: 10px 22px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #ffd54f, #ff6e40);
+  color: #1a1a2e;
+  font-size: 0.95em;
+  font-weight: 700;
+  cursor: pointer;
+}
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.setting-item { background: rgba(255,255,255,0.04); border-radius: 14px; padding: 16px; border: 1px solid rgba(255,255,255,0.06); }
+.setting-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.95em; color: #bbb; }
+.setting-value { color: #ffd54f; font-weight: 700; font-size: 0.9em; }
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%; height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd54f, #ff6e40);
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(255,213,79,0.4);
+}
+select {
+  width: 100%; padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.2);
+  color: #ddd;
+  font-size: 0.95em;
+  outline: none;
+  cursor: pointer;
+}
+select:focus { border-color: #ffd54f; }
+.history-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  margin-bottom: 6px;
+  font-size: 0.9em;
+}
+.history-item .h-stars { font-size: 1em; min-width: 50px; }
+.history-item .h-target { color: #bbb; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-item .h-spoken { color: #888; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: italic; }
+.tip-box {
+  background: rgba(255,213,79,0.08);
+  border: 1px solid rgba(255,213,79,0.2);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-top: 16px;
+  font-size: 0.9em;
+  color: #ffd54f;
+  line-height: 1.7;
+}
+@media (max-width: 600px) {
+  .settings-grid { grid-template-columns: 1fr; }
+  header h1 { font-size: 2em; }
+  .sentence-text { font-size: 1.5em; }
+  .sentence-text .word { padding: 6px 8px; }
+  .app-container { padding: 12px 10px; }
+  .btn-listen, .btn-record { padding: 12px 24px; font-size: 1em; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <h1>KingSpeak Kids</h1>
+    <p>Fun English for Little Learners</p>
+  </header>
+
+  <div class="panel">
+    <div class="section-title">Import Reading Material</div>
+    <div class="import-row">
+      <button class="btn-import" onclick="document.getElementById('txtFileInput').click()">Open TXT File</button>
+      <input type="file" id="txtFileInput" accept=".txt" style="display:none" onchange="handleTxtFile(event)">
+      <button class="btn-import" onclick="document.getElementById('imgFileInput').click()">Open Images</button>
+      <input type="file" id="imgFileInput" accept="image/*" multiple style="display:none" onchange="handleImgFiles(event)">
+      <span class="import-info" id="importInfo">Support .txt text and images (jpg/png/gif...)</span>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <div class="panel" style="margin-bottom:0">
+      <div class="section-title">Choose a Topic</div>
+      <div class="category-tabs" id="categoryTabs"></div>
+
+      <div class="sentence-display">
+        <div class="sentence-text" id="sentenceDisplay"></div>
+      </div>
+
+      <div class="sentence-nav">
+        <button class="btn-nav" onclick="prevSentence()">&#9664; Prev</button>
+        <span class="sentence-counter" id="counter">0 / 0</span>
+        <button class="btn-nav" onclick="nextSentence()">Next &#9654;</button>
+      </div>
+
+      <div style="text-align:center;margin-bottom:18px;">
+        <button class="btn-listen" id="listenBtn" onclick="speakSentence()">&#9654;&#9654; Listen</button>
+      </div>
+
+      <div class="practice-row">
+        <button class="btn-record idle" id="recordBtn" onclick="toggleRecognition()">&#127908; I Can Read!</button>
+      </div>
+
+      <div class="recognized-area" id="recognizedArea">
+        <div class="recognized-label">You said:</div>
+        <div class="recognized-text" id="recognizedText"></div>
+      </div>
+
+      <div class="score-display" id="scoreDisplay">
+        <div class="score-row">
+          <div class="score-stars" id="scoreStars"></div>
+          <div class="score-pct" id="scorePct">0%</div>
+        </div>
+        <div class="score-label" id="scoreLabel"></div>
+        <div class="score-detail" id="scoreDetail"></div>
+      </div>
+
+      <div class="tip-hint">Tap any word to hear how it sounds!</div>
+    </div>
+
+    <div class="panel" style="margin-bottom:0">
+      <div class="section-title">Images</div>
+      <div class="image-drop-zone" id="imageDropZone" onclick="document.getElementById('imgFileInput').click()">
+        <div class="drop-icon">&#128247;</div>
+        <div>Click or drag images here</div>
+      </div>
+      <div class="image-panel" id="imagePanel">
+        <div class="placeholder" id="imagePlaceholder">
+          <div class="icon">&#128444;</div>
+          <div class="text">Import images to view here</div>
+        </div>
+        <img id="imageDisplay" style="display:none" alt="reading image">
+        <div class="image-nav" id="imageNav" style="display:none">
+          <button onclick="prevImage()">&#9664;</button>
+          <span class="img-counter" id="imgCounter">1 / 1</span>
+          <button onclick="nextImage()">&#9654;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">All Sentences</div>
+    <div class="sentence-list" id="sentenceList"></div>
+    <div class="custom-input-area">
+      <textarea id="customInput" placeholder="Add your own sentence..."></textarea>
+      <div class="btn-row">
+        <button class="btn-add" onclick="addCustomSentence()">+ Add</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">Settings</div>
+    <div class="settings-grid">
+      <div class="setting-item">
+        <div class="setting-label">
+          <span>Speed</span>
+          <span class="setting-value" id="rateValue">Slow</span>
+        </div>
+        <input type="range" id="rateSlider" min="0.3" max="1.5" value="0.7" step="0.1" oninput="updateRate(this.value)">
+      </div>
+      <div class="setting-item">
+        <div class="setting-label"><span>Voice</span></div>
+        <select id="voiceSelect" onchange="updateVoice()"></select>
+      </div>
+    </div>
+    <div class="tip-box">
+      How to use: 1) Import a TXT file or pick a topic 2) Tap "Listen" to hear the sentence 3) Tap any word to hear it alone 4) Tap "I Can Read!" and speak the sentence 5) See your score and stars! You can also add images for visual reading.
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">My Progress</div>
+    <div id="historyList" style="max-height:250px;overflow-y:auto;">
+      <div style="color:#666;font-size:0.95em;text-align:center;padding:20px;">No practice yet. Let us start!</div>
+    </div>
+  </div>
+</div>
+<script>
+const CATEGORIES = {
+  greetings: {
+    name: "Greetings",
+    icon: "\uD83D\uDC4B",
+    sentences: [
+      "Hello!", "Hi!", "Good morning!", "Good afternoon!", "Good evening!",
+      "Good night!", "How are you?", "I am fine.", "Nice to meet you!", "See you later!",
+      "Goodbye!", "Thank you!", "You are welcome!", "I am sorry.", "Excuse me."
+    ]
+  },
+  colors: {
+    name: "Colors",
+    icon: "\uD83C\uDFA8",
+    sentences: [
+      "Red!", "Blue!", "Green!", "Yellow!", "Orange!",
+      "Purple!", "Pink!", "Black!", "White!", "Brown!",
+      "It is red.", "I like blue.", "The apple is green.", "What color is it?", "My favorite color is pink."
+    ]
+  },
+  numbers: {
+    name: "Numbers",
+    icon: "\uD83D\uDD22",
+    sentences: [
+      "One!", "Two!", "Three!", "Four!", "Five!",
+      "Six!", "Seven!", "Eight!", "Nine!", "Ten!",
+      "I am five years old.", "How many?", "One two three four five.", "I have two hands.", "Three little cats."
+    ]
+  },
+  animals: {
+    name: "Animals",
+    icon: "\uD83D\uDC3E",
+    sentences: [
+      "Cat!", "Dog!", "Bird!", "Fish!", "Rabbit!",
+      "Duck!", "Pig!", "Cow!", "Horse!", "Sheep!",
+      "I like cats.", "The dog is big.", "The bird can fly.", "Do you like dogs?", "I have a fish."
+    ]
+  },
+  family: {
+    name: "Family",
+    icon: "\uD83D\uDC68\u200D\uD83D\uDC69\u200D\uD83D\uDC67\u200D\uD83D\uDC66",
+    sentences: [
+      "Mom!", "Dad!", "Brother!", "Sister!", "Baby!",
+      "Grandma!", "Grandpa!", "I love Mom!", "I love Dad!", "This is my family.",
+      "My brother is tall.", "My sister is little.", "I have a baby brother.", "Grandma is kind.", "I love my family!"
+    ]
+  },
+  food: {
+    name: "Food",
+    icon: "\uD83C\uDF56",
+    sentences: [
+      "Apple!", "Banana!", "Milk!", "Water!", "Bread!",
+      "Rice!", "Egg!", "Cake!", "I like apples.", "I want milk.",
+      "The banana is yellow.", "Can I have water?", "I am hungry.", "Yummy!", "I like cake!"
+    ]
+  },
+  body: {
+    name: "My Body",
+    icon: "\uD83E\uDDD1",
+    sentences: [
+      "Head!", "Eyes!", "Nose!", "Mouth!", "Ears!",
+      "Hands!", "Feet!", "Touch your head!", "Close your eyes!", "Open your mouth!",
+      "Clap your hands!", "Stamp your feet!", "I have two eyes.", "I have two ears.", "I have ten fingers!"
+    ]
+  },
+  school: {
+    name: "School",
+    icon: "\uD83C\uDFEB",
+    sentences: [
+      "Book!", "Pen!", "Pencil!", "Bag!", "Teacher!",
+      "Friend!", "I like school!", "This is my book.", "I can read!", "I can write!",
+      "Open your book.", "Sit down please.", "Stand up please.", "What is this?", "It is a pencil."
+    ]
+  }
+};
+
+let currentCategory = 'greetings';
+let sentences = [];
+let currentIndex = -1;
+let isRecognizing = false;
+let recognition = null;
+let micPermissionStream = null;
+let lastRecognized = '';
+let scoreHistory = [];
+let voices = [];
+let selectedVoice = null;
+let speechRate = 0.7;
+let images = [];
+let currentImgIdx = 0;
+
+function init() {
+  speechSynthesis.getVoices();
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+  renderCategoryTabs();
+  selectCategory('greetings');
+  setupImageDropZone();
+  preAcquireMic();
+}
+
+function preAcquireMic() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+  }).then(function(stream) {
+    micPermissionStream = stream;
+  }).catch(function() {});
+}
+
+function setupImageDropZone() {
+  const zone = document.getElementById('imageDropZone');
+  zone.addEventListener('dragover', function(e) { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', function() { zone.classList.remove('dragover'); });
+  zone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    zone.classList.remove('dragover');
+    var files = e.dataTransfer.files;
+    if (files.length) {
+      var imgFiles = Array.from(files).filter(function(f) { return f.type.startsWith('image/'); });
+      if (imgFiles.length) loadImages(imgFiles);
+    }
+  });
+}
+
+function handleTxtFile(event) {
+  var file = event.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var text = e.target.result;
+    var lines = text.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(function(l) { return l.length > 0; });
+    if (lines.length === 0) { alert('TXT file is empty!'); return; }
+    sentences = lines;
+    currentCategory = '__custom__';
+    currentIndex = -1;
+    renderCategoryTabs();
+    renderSentenceList();
+    nextSentence(false);
+    document.getElementById('importInfo').textContent = 'Loaded: ' + file.name + ' (' + lines.length + ' lines)';
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function handleImgFiles(event) {
+  var files = Array.from(event.target.files);
+  if (!files.length) return;
+  var imgFiles = files.filter(function(f) { return f.type.startsWith('image/'); });
+  if (imgFiles.length) loadImages(imgFiles);
+  event.target.value = '';
+}
+
+function loadImages(files) {
+  var existing = images.length;
+  var loaded = 0;
+  files.forEach(function(file, i) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      images.push({ name: file.name, src: e.target.result });
+      loaded++;
+      if (loaded === files.length) {
+        currentImgIdx = existing;
+        showImage();
+        document.getElementById('importInfo').textContent = 'Images: ' + images.length + ' loaded';
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function showImage() {
+  var img = document.getElementById('imageDisplay');
+  var placeholder = document.getElementById('imagePlaceholder');
+  var nav = document.getElementById('imageNav');
+  if (images.length === 0) {
+    img.style.display = 'none';
+    placeholder.style.display = '';
+    nav.style.display = 'none';
+    return;
+  }
+  img.src = images[currentImgIdx].src;
+  img.style.display = 'block';
+  placeholder.style.display = 'none';
+  nav.style.display = 'flex';
+  document.getElementById('imgCounter').textContent = (currentImgIdx + 1) + ' / ' + images.length;
+}
+
+function prevImage() {
+  if (images.length === 0) return;
+  currentImgIdx = (currentImgIdx - 1 + images.length) % images.length;
+  showImage();
+}
+
+function nextImage() {
+  if (images.length === 0) return;
+  currentImgIdx = (currentImgIdx + 1) % images.length;
+  showImage();
+}
+
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+  var select = document.getElementById('voiceSelect');
+  select.innerHTML = '';
+  var englishVoices = voices.filter(function(v) { return v.lang && v.lang.toLowerCase().startsWith('en'); });
+  var list = englishVoices.length > 0 ? englishVoices : voices;
+  list.forEach(function(v, i) {
+    var opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = v.name + ' (' + v.lang + ')';
+    select.appendChild(opt);
+  });
+  selectedVoice = list[0] || null;
+}
+
+function updateVoice() {
+  var idx = parseInt(document.getElementById('voiceSelect').value);
+  var englishVoices = voices.filter(function(v) { return v.lang && v.lang.toLowerCase().startsWith('en'); });
+  var list = englishVoices.length > 0 ? englishVoices : voices;
+  selectedVoice = list[idx] || null;
+}
+
+function updateRate(val) {
+  speechRate = parseFloat(val);
+  var label = speechRate <= 0.5 ? 'Very Slow' : speechRate <= 0.8 ? 'Slow' : speechRate <= 1.0 ? 'Normal' : 'Fast';
+  document.getElementById('rateValue').textContent = label;
+}
+
+function renderCategoryTabs() {
+  var tabs = document.getElementById('categoryTabs');
+  tabs.innerHTML = '';
+  Object.keys(CATEGORIES).forEach(function(key) {
+    var cat = CATEGORIES[key];
+    var btn = document.createElement('button');
+    btn.className = 'cat-tab' + (key === currentCategory ? ' active' : '');
+    btn.textContent = cat.icon + ' ' + cat.name;
+    btn.onclick = function() { selectCategory(key); };
+    tabs.appendChild(btn);
+  });
+  if (currentCategory === '__custom__') {
+    var btn = document.createElement('button');
+    btn.className = 'cat-tab active';
+    btn.textContent = '\uD83D\uDCC4 My TXT';
+    tabs.appendChild(btn);
+  }
+}
+
+function selectCategory(key) {
+  currentCategory = key;
+  sentences = CATEGORIES[key].sentences.slice();
+  currentIndex = -1;
+  renderCategoryTabs();
+  renderSentenceList();
+  nextSentence(false);
+}
+
+function renderSentenceList() {
+  var list = document.getElementById('sentenceList');
+  list.innerHTML = '';
+  sentences.forEach(function(s, i) {
+    var item = document.createElement('div');
+    item.className = 'sentence-item' + (i === currentIndex ? ' active' : '');
+    item.onclick = function() { goToSentence(i); };
+    var idx = document.createElement('span');
+    idx.className = 'idx';
+    idx.textContent = (i + 1) + '.';
+    var text = document.createElement('span');
+    text.className = 'text';
+    text.textContent = s;
+    var stars = document.createElement('span');
+    stars.className = 'item-stars';
+    var hist = scoreHistory.find(function(h) { return h.cat === currentCategory && h.idx === i; });
+    stars.textContent = hist ? getStars(hist.score) : '';
+    item.appendChild(idx);
+    item.appendChild(text);
+    item.appendChild(stars);
+    list.appendChild(item);
+  });
+}
+
+function goToSentence(idx) { currentIndex = idx; updateDisplay(); }
+
+function nextSentence(autoPlay) {
+  if (sentences.length === 0) return;
+  if (autoPlay === undefined) autoPlay = true;
+  currentIndex = (currentIndex + 1) % sentences.length;
+  updateDisplay();
+  if (autoPlay) setTimeout(function() { speak(sentences[currentIndex]); }, 120);
+}
+
+function prevSentence() {
+  if (sentences.length === 0) return;
+  currentIndex = (currentIndex - 1 + sentences.length) % sentences.length;
+  updateDisplay();
+}
+
+function updateDisplay() {
+  var sentence = sentences[currentIndex] || '';
+  var display = document.getElementById('sentenceDisplay');
+  display.innerHTML = '';
+  if (sentence) {
+    var rawWords = sentence.split(/\s+/);
+    rawWords.forEach(function(word) {
+      var span = document.createElement('span');
+      span.className = 'word';
+      span.innerHTML = '<span class="word-text">' + word + '</span><span class="word-icon">\uD83D\uDD0A</span>';
+      span.onclick = function(e) { e.stopPropagation(); speakWord(word, span); };
+      display.appendChild(span);
+    });
+  }
+  document.getElementById('counter').textContent = (currentIndex + 1) + ' / ' + sentences.length;
+  document.getElementById('recognizedArea').classList.remove('visible');
+  document.getElementById('scoreDisplay').classList.remove('visible');
+  renderSentenceList();
+}
+
+function speakSentence() {
+  if (currentIndex < 0 || currentIndex >= sentences.length) return;
+  var btn = document.getElementById('listenBtn');
+  btn.innerHTML = '&#128264; Playing...';
+  btn.disabled = true;
+  speak(sentences[currentIndex], function() {
+    btn.innerHTML = '&#9654;&#9654; Listen';
+    btn.disabled = false;
+  });
+}
+
+function speakWord(word, el) {
+  var clean = word.replace(/[^a-zA-Z'-]/g, '');
+  if (!clean) return;
+  if (el) { el.classList.add('speaking'); setTimeout(function() { el.classList.remove('speaking'); }, 1200); }
+  speak(clean);
+}
+
+function speak(text, onend) {
+  var ended = false;
+  var finish = function() { if (ended) return; ended = true; if (onend) onend(); };
+  setTimeout(finish, Math.max(2500, text.length * 180));
+  fallbackSpeak(text, finish);
+}
+
+function fallbackSpeak(text, onend) {
+  speechSynthesis.cancel();
+  if (speechSynthesis.paused) speechSynthesis.resume();
+  var utter = new SpeechSynthesisUtterance(text);
+  utter.rate = speechRate;
+  utter.pitch = 1.1;
+  utter.volume = 1.0;
+  utter.lang = 'en-US';
+  if (selectedVoice) utter.voice = selectedVoice;
+  if (onend) utter.onend = onend;
+  utter.onerror = function() { if (onend) onend(); };
+  speechSynthesis.speak(utter);
+  if (speechSynthesis.paused) speechSynthesis.resume();
+}
+
+function addCustomSentence() {
+  var input = document.getElementById('customInput');
+  var text = input.value.trim();
+  if (!text) return;
+  sentences.push(text);
+  input.value = '';
+  renderSentenceList();
+  goToSentence(sentences.length - 1);
+}
+
+function toggleRecognition() {
+  if (isRecognizing) stopRecognition();
+  else startRecognition();
+}
+
+async function ensureMicPermission() {
+  if (micPermissionStream && micPermissionStream.active) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return true;
+  try {
+    micPermissionStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+    });
+    return true;
+  } catch (err) {
+    alert('Please allow microphone access once, then the app can reuse it.');
+    return false;
+  }
+}
+
+async function startRecognition() {
+  var ok = await ensureMicPermission();
+  if (!ok) return;
+  var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) { alert('Speech recognition not supported. Please use Chrome.'); return; }
+  recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  recognition.interimResults = true;
+  recognition.continuous = false;
+  recognition.maxAlternatives = 1;
+  var btn = document.getElementById('recordBtn');
+  btn.innerHTML = '&#9899; Listening...';
+  btn.className = 'btn-record recording';
+  isRecognizing = true;
+  document.getElementById('recognizedArea').classList.add('visible');
+  document.getElementById('recognizedText').textContent = 'Listening...';
+  document.getElementById('scoreDisplay').classList.remove('visible');
+  recognition.onresult = function(event) {
+    var transcript = '';
+    for (var i = 0; i < event.results.length; i++) transcript += event.results[i][0].transcript;
+    document.getElementById('recognizedText').textContent = transcript || '...';
+    if (event.results[0].isFinal) lastRecognized = transcript;
+  };
+  recognition.onend = function() {
+    isRecognizing = false;
+    btn.innerHTML = '&#127908; I Can Read!';
+    btn.className = 'btn-record idle';
+    if (lastRecognized) scorePronunciation(lastRecognized);
+    else document.getElementById('recognizedText').textContent = "(I didn't hear anything. Try again!)";
+  };
+  recognition.onerror = function(event) {
+    isRecognizing = false;
+    btn.innerHTML = '&#127908; I Can Read!';
+    btn.className = 'btn-record idle';
+    if (event.error === 'no-speech') document.getElementById('recognizedText').textContent = "(I didn't hear anything. Try again!)";
+    else if (event.error === 'not-allowed') alert('Please allow microphone access!');
+  };
+  recognition.start();
+  lastRecognized = '';
+}
+
+function stopRecognition() { if (recognition) recognition.stop(); }
+
+function normalizeWord(w) {
+  return w.toLowerCase().replace(/[^a-z0-9'-]/g, '').replace(/^'+|'+$/g, '').replace(/^-+|-+$/g, '');
+}
+
+function scorePronunciation(spoken) {
+  var target = sentences[currentIndex];
+  if (!target) return;
+  var targetWords = target.split(/\s+/).map(normalizeWord).filter(function(w) { return w; });
+  var spokenWords = spoken.split(/\s+/).map(normalizeWord).filter(function(w) { return w; });
+  var result = alignWords(targetWords, spokenWords);
+  var totalTarget = targetWords.length;
+  var accuracy = totalTarget > 0 ? Math.round((result.correct / totalTarget) * 100) : 0;
+  displayScore(accuracy, result.correct, result.wrong, result.missed, result.extra);
+  highlightWords(result.targetStatus, result.extraWords);
+  scoreHistory = scoreHistory.filter(function(h) { return !(h.cat === currentCategory && h.idx === currentIndex); });
+  scoreHistory.push({ cat: currentCategory, idx: currentIndex, score: accuracy, target: target, spoken: spoken, time: new Date() });
+  renderSentenceList();
+  renderHistory();
+}
+
+function alignWords(target, spoken) {
+  var m = target.length;
+  var n = spoken.length;
+  var dp = Array.from({ length: m + 1 }, function() { return new Array(n + 1).fill(0); });
+  for (var i = 0; i <= m; i++) dp[i][0] = i;
+  for (var j = 0; j <= n; j++) dp[0][j] = j;
+  for (var i = 1; i <= m; i++) {
+    for (var j = 1; j <= n; j++) {
+      if (target[i - 1] === spoken[j - 1]) dp[i][j] = dp[i - 1][j - 1];
+      else dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+  var targetStatus = new Array(m).fill('missed');
+  var spokenUsed = new Array(n).fill(false);
+  var extraWords = [];
+  var i = m, j = n;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && target[i - 1] === spoken[j - 1]) {
+      targetStatus[i - 1] = 'correct';
+      spokenUsed[j - 1] = true;
+      i--; j--;
+    } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+      targetStatus[i - 1] = 'wrong';
+      spokenUsed[j - 1] = true;
+      i--; j--;
+    } else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) {
+      targetStatus[i - 1] = 'missed';
+      i--;
+    } else {
+      spokenUsed[j - 1] = true;
+      j--;
+    }
+  }
+  var correct = 0, wrong = 0, missed = 0, extra = 0;
+  targetStatus.forEach(function(s) { if (s === 'correct') correct++; else if (s === 'wrong') wrong++; else missed++; });
+  for (var k = 0; k < n; k++) { if (!spokenUsed[k]) { extraWords.push(spoken[k]); extra++; } }
+  return { correct: correct, wrong: wrong, missed: missed, extra: extra, targetStatus: targetStatus, extraWords: extraWords };
+}
+
+function getStars(score) {
+  if (score >= 90) return '\u2B50\u2B50\u2B50';
+  if (score >= 70) return '\u2B50\u2B50';
+  if (score >= 50) return '\u2B50';
+  return '\uD83D\uDC22';
+}
+
+function getScoreClass(score) {
+  if (score >= 90) return 'excellent';
+  if (score >= 70) return 'good';
+  if (score >= 50) return 'fair';
+  return 'poor';
+}
+
+function displayScore(accuracy, correct, wrong, missed, extra) {
+  var display = document.getElementById('scoreDisplay');
+  display.classList.add('visible');
+  var cls = getScoreClass(accuracy);
+  document.getElementById('scoreStars').textContent = getStars(accuracy);
+  var pct = document.getElementById('scorePct');
+  pct.textContent = accuracy + '%';
+  pct.className = 'score-pct ' + cls;
+  var labels = { excellent: 'Amazing! You are a star!', good: 'Great job! Keep going!', fair: 'Good try! Practice more!', poor: "Don't give up! Try again!" };
+  var labelEl = document.getElementById('scoreLabel');
+  labelEl.textContent = labels[cls];
+  labelEl.className = 'score-label ' + cls;
+  var detail = '';
+  if (correct > 0) detail += '<span class="correct-text">' + correct + ' correct</span>';
+  if (wrong > 0) detail += '<span class="wrong-text">' + wrong + ' wrong</span>';
+  if (missed > 0) detail += '<span class="missed-text">' + missed + ' missed</span>';
+  document.getElementById('scoreDetail').innerHTML = detail;
+}
+
+function highlightWords(targetStatus, extraWords) {
+  var display = document.getElementById('sentenceDisplay');
+  var target = sentences[currentIndex];
+  if (!target) return;
+  var words = target.split(/\s+/);
+  display.innerHTML = '';
+  words.forEach(function(word, i) {
+    var span = document.createElement('span');
+    span.className = 'word';
+    if (i < targetStatus.length) span.classList.add(targetStatus[i]);
+    span.innerHTML = '<span class="word-text">' + word + '</span><span class="word-icon">\uD83D\uDD0A</span>';
+    span.onclick = function(e) { e.stopPropagation(); speakWord(word, span); };
+    display.appendChild(span);
+  });
+  if (extraWords.length > 0) {
+    extraWords.forEach(function(w) {
+      var span = document.createElement('span');
+      span.className = 'word extra';
+      span.innerHTML = '<span class="word-text">' + w + '</span>';
+      display.appendChild(span);
+    });
+  }
+}
+
+function renderHistory() {
+  var list = document.getElementById('historyList');
+  if (scoreHistory.length === 0) {
+    list.innerHTML = '<div style="color:#666;font-size:0.95em;text-align:center;padding:20px;">No practice yet. Let us start!</div>';
+    return;
+  }
+  list.innerHTML = '';
+  scoreHistory.slice().reverse().forEach(function(h) {
+    var item = document.createElement('div');
+    item.className = 'history-item';
+    var stars = document.createElement('span');
+    stars.className = 'h-stars';
+    stars.textContent = getStars(h.score);
+    var target = document.createElement('span');
+    target.className = 'h-target';
+    target.textContent = h.target;
+    var spoken = document.createElement('span');
+    spoken.className = 'h-spoken';
+    spoken.textContent = '"' + h.spoken + '"';
+    item.appendChild(stars);
+    item.appendChild(target);
+    item.appendChild(spoken);
+    list.appendChild(item);
+  });
+}
+
+init();
+</script>
+
+</body>
+</html>
