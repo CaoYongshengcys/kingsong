@@ -495,6 +495,15 @@ select:focus { border-color: #ffd54f; }
       <div style="color:#666;font-size:0.95em;text-align:center;padding:20px;">No practice yet. Let us start!</div>
     </div>
   </div>
+
+  <div class="panel">
+    <div class="section-title">Record Video</div>
+    <div class="import-row" style="margin-bottom:0">
+      <button class="btn-import" id="startRecordBtn" onclick="startRecording()">▶ Start Recording</button>
+      <button class="btn-import" id="stopRecordBtn" onclick="stopRecording()" disabled style="opacity:0.4">■ Stop & Download</button>
+      <span class="import-info" id="recordInfo">Click to start recording the page as video</span>
+    </div>
+  </div>
 </div>
 <script>
 const CATEGORIES = {
@@ -582,11 +591,14 @@ let lastRecognized = '';
 let scoreHistory = [];
 let voices = [];
 let selectedVoice = null;
-let speechRate = 0.7;
-let images = [];
-let currentImgIdx = 0;
+ let speechRate = 0.7;
+ let images = [];
+ let currentImgIdx = 0;
+ let mediaRecorder = null;
+ let recordedChunks = [];
+ let screenStream = null;
 
-function init() {
+ function init() {
   speechSynthesis.getVoices();
   loadVoices();
   speechSynthesis.onvoiceschanged = loadVoices;
@@ -1063,9 +1075,66 @@ function renderHistory() {
     item.appendChild(spoken);
     list.appendChild(item);
   });
-}
+ }
 
-init();
+ function startRecording() {
+   if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+     alert('Screen recording not supported in your browser. Please use Chrome/Edge.');
+     return;
+   }
+   navigator.mediaDevices.getDisplayMedia({
+     video: { mediaSource: 'screen', width: 1920, height: 1080, frameRate: 30 },
+     audio: true
+   }).then(function(displayStream) {
+     if (micPermissionStream && micPermissionStream.active) {
+       var combinedStreams = [displayStream.getVideoTracks()[0]];
+       combinedStreams = combinedStreams.concat(micPermissionStream.getAudioTracks());
+       stream = new MediaStream(combinedStreams);
+     } else {
+       stream = displayStream;
+     }
+     mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp9' });
+     recordedChunks = [];
+     mediaRecorder.ondataavailable = function(e) {
+       if (e.data.size > 0) recordedChunks.push(e.data);
+     };
+     mediaRecorder.onstop = function() {
+       var blob = new Blob(recordedChunks, { type: 'video/webm' });
+       var url = URL.createObjectURL(blob);
+       var a = document.createElement('a');
+       a.href = url;
+       a.download = 'kingsong-english-reading-demo.webm';
+       document.body.appendChild(a);
+       a.click();
+       document.body.removeChild(a);
+       URL.revokeObjectURL(url);
+     };
+     recordedChunks = [];
+     mediaRecorder.start();
+     screenStream = displayStream;
+     document.getElementById('startRecordBtn').disabled = true;
+     document.getElementById('startRecordBtn').style.opacity = '0.4';
+     document.getElementById('stopRecordBtn').disabled = false;
+     document.getElementById('stopRecordBtn').style.opacity = '1';
+     document.getElementById('recordInfo').textContent = 'Recording... Click Stop to finish';
+   }).catch(function(err) {
+     console.error(err);
+     alert('Failed to start recording: ' + err.message);
+   });
+ }
+
+ function stopRecording() {
+   if (!mediaRecorder || !screenStream) return;
+   mediaRecorder.stop();
+   screenStream.getTracks().forEach(function(track) { track.stop(); });
+   document.getElementById('startRecordBtn').disabled = false;
+   document.getElementById('startRecordBtn').style.opacity = '1';
+   document.getElementById('stopRecordBtn').disabled = true;
+   document.getElementById('stopRecordBtn').style.opacity = '0.4';
+   document.getElementById('recordInfo').textContent = 'Recording stopped. Video downloaded';
+ }
+
+ init();
 </script>
 
 </body>
